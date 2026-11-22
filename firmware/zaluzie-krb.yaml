@@ -1,0 +1,480 @@
+# =====================================================================
+#  Motorizovaná žaluzie horkovzdušného rozvodu od krbu – ESPHome
+#
+#  Deska:   ESP32-DevKitC 38pin (ESP32-WROOM-32, "esp32dev")
+#  Servo:   MG995 kontinuální (360°) – PWM určuje rychlost a směr, ne úhel
+#  Čidlo:   DS18B20 (1-Wire / Dallas), pull-up R1 4k7 mezi DQ a VDD (3V3)
+#  Vstupy:  2× koncový mikrospínač (COM na GND, NC na GPIO)
+#           2× tlačítko bez aretace (zelené = otevřít, červené = zavřít)
+#
+#  Napájení: zdroj USB-C 5 V / 3 A ve stěnové jednotce, dvě oddělené větve:
+#            větev 1 -> svorky X1 -> UTP (≤ 4 m) -> stropní jednotka (servo)
+#            větev 2 -> ESP32 (V5/GND)
+#
+#  Zapojení ESP32:
+#    GPIO25 -> PWM serva            (UTP modrý, zem bílo-modrý)
+#    GPIO32 -> koncák "otevřeno" NC (UTP zelený)
+#    GPIO33 -> koncák "zavřeno" NC  (UTP bílo-zelený)
+#    GPIO4  -> DQ DS18B20
+#    GPIO26 -> zelené tlačítko (druhý kontakt na GND)
+#    GPIO27 -> červené tlačítko (druhý kontakt na GND)
+#  UTP: oranžový + hnědý = +5 V, bílo-oranžový + bílo-hnědý = GND napájení
+#
+#  Princip:
+#   - T < T1 -> servo se točí směrem "otevřít", dokud nesepne koncák "otevřeno"
+#   - T > T2 -> servo se točí směrem "zavřít", dokud nesepne koncák "zavřeno"
+#   - mezi T1 a T2 se nic neděje (hystereze)
+#   - na koncáku se servo zastaví a PWM se odpojí, polohu drží tření mechanismu
+#   - pojistka: když koncák nesepne do max_run_time, servo se zastaví (stav Chyba)
+#   - stisk tlačítka = ruční otevření/zavření + pozastavení automatiky
+#     na nastavitelnou dobu (výchozí 60 min), pak se automatika obnoví
+#   - logika běží lokálně v ESP, Home Assistant ani Wi-Fi nejsou nutné
+# =====================================================================
+
+substitutions:
+  name: zaluzie-krb
+  friendly_name: "Žaluzie krb"
+  servo_pin: GPIO25
+  sw_open_pin: GPIO32
+  sw_closed_pin: GPIO33
+  onewire_pin: GPIO4
+  btn_open_pin: GPIO26      # zelené tlačítko
+  btn_close_pin: GPIO27     # červené tlačítko
+  # Smysl otáčení: 1 nebo -1 podle toho, jak je servo namontované.
+  # Ověř zeleným tlačítkem – pokud se žaluzie zavírá, změň na -1.
+  # Při prvním testu nech volný hřídel bez táhla!
+  open_dir: "1"
+  # Pojistka: nejdelší povolená doba jedné jízdy. Nastav zhruba na
+  # dvojnásobek skutečné doby přejezdu mezi koncáky.
+  max_run_time: 20s
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    priority: -100
+    then:
+      - lambda: |-
+          if (id(sw_open).state) {
+            id(lstate) = 1;
+          } else if (id(sw_closed).state) {
+            id(lstate) = 2;
+          } else {
+            id(lstate) = 0;
+          }
+      - script.execute: publish_state
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+# reboot_timeout: 0s = žádný restart při výpadku spojení s HA / Wi-Fi
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s
+  ap:
+    ssid: "${name}-setup"
+
+captive_portal:
+
+web_server:
+  port: 80
+  version: 3
+
+# Sběrnice 1-Wire pro DS18B20 – externí pull-up R1 4k7 mezi DQ a 3V3 je nutný
+one_wire:
+  - platform: gpio
+    id: ow_bus
+    pin: ${onewire_pin}
+
+# ---------------------------------------------------------------------
+globals:
+  - id: lstate              # 0 neznámý, 1 otevřeno, 2 zavřeno, 3 pohyb, 4 chyba
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: last_target         # 1 otevírat, 2 zavírat
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: nan_count           # počet po sobě jdoucích neplatných měření
+    type: int
+    restore_value: false
+    initial_value: "0"
+  - id: manual_override     # true = automatika pozastavena tlačítkem
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: override_end        # millis(), kdy ruční režim skončí
+    type: uint32_t
+    restore_value: false
+    initial_value: "0"
+
+# ---------------------------------------------------------------------
+sensor:
+  - platform: dallas_temp
+    one_wire_id: ow_bus
+    # Při jediném čidle na sběrnici adresa není nutná.
+    # address: 0x1c0000031edd2a28
+    id: room_temp
+    name: "Teplota místnosti"
+    resolution: 12
+    update_interval: 15s
+    accuracy_decimals: 1
+    filters:
+      # 85 °C je hodnota DS18B20 po resetu / při chybě napájení -> zahodit
+      - filter_out: 85.0
+      - sliding_window_moving_average:
+          window_size: 4
+          send_every: 1
+
+  - platform: template
+    name: "Ruční režim – zbývá"
+    unit_of_measurement: "min"
+    accuracy_decimals: 0
+    update_interval: 30s
+    lambda: |-
+      if (!id(manual_override)) return 0.0f;
+      const int32_t rem = (int32_t) (id(override_end) - millis());
+      return rem > 0 ? ceilf(rem / 60000.0f) : 0.0f;
+
+# ---------------------------------------------------------------------
+binary_sensor:
+  # Koncové mikrospínače: COM na GND (stropní svorky X2), NC na GPIO.
+  #   klid      -> NC sepnutý  -> LOW  -> state = false
+  #   na dorazu -> NC rozepnut -> HIGH -> state = true
+  # Přerušený vodič = HIGH = "doraz" -> servo se bezpečně zastaví.
+  - platform: gpio
+    id: sw_open
+    name: "Koncák otevřeno"
+    pin:
+      number: ${sw_open_pin}
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 20ms
+
+  - platform: gpio
+    id: sw_closed
+    name: "Koncák zavřeno"
+    pin:
+      number: ${sw_closed_pin}
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 20ms
+
+  # Tlačítka bez aretace: jeden kontakt na GPIO, druhý na GND.
+  - platform: gpio
+    id: btn_open
+    name: "Tlačítko zelené (otevřít)"
+    pin:
+      number: ${btn_open_pin}
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    filters:
+      - delayed_on: 30ms
+      - delayed_off: 30ms
+    on_press:
+      - script.execute:
+          id: manual_command
+          target: 1
+
+  - platform: gpio
+    id: btn_close
+    name: "Tlačítko červené (zavřít)"
+    pin:
+      number: ${btn_close_pin}
+      mode:
+        input: true
+        pullup: true
+      inverted: true
+    filters:
+      - delayed_on: 30ms
+      - delayed_off: 30ms
+    on_press:
+      - script.execute:
+          id: manual_command
+          target: 2
+
+  - platform: template
+    name: "Ruční režim aktivní"
+    lambda: return id(manual_override);
+
+# ---------------------------------------------------------------------
+output:
+  - platform: ledc
+    id: servo_pwm
+    pin: ${servo_pin}
+    frequency: 50Hz
+
+# Servo s plynulou rotací: 1,5 ms = stojí, 0,5 / 2,5 ms = plná rychlost vlevo / vpravo
+servo:
+  - id: louver_servo
+    output: servo_pwm
+    restore: false
+    min_level: 2.5%
+    idle_level: 7.5%
+    max_level: 12.5%
+
+# ---------------------------------------------------------------------
+number:
+  - platform: template
+    id: t1
+    name: "T1 – pod touto teplotou otevřít"
+    unit_of_measurement: "°C"
+    min_value: 10
+    max_value: 30
+    step: 0.5
+    initial_value: 21
+    restore_value: true
+    optimistic: true
+    mode: box
+
+  - platform: template
+    id: t2
+    name: "T2 – nad touto teplotou zavřít"
+    unit_of_measurement: "°C"
+    min_value: 10
+    max_value: 32
+    step: 0.5
+    initial_value: 23
+    restore_value: true
+    optimistic: true
+    mode: box
+
+  - platform: template
+    id: hold_min
+    name: "Doba ručního režimu"
+    unit_of_measurement: "min"
+    min_value: 5
+    max_value: 720
+    step: 5
+    initial_value: 60
+    restore_value: true
+    optimistic: true
+    mode: box
+
+  # Rychlost otáčení (0 = stojí, 100 = plná rychlost). Rychlost serv
+  # s plynulou rotací není lineární – nalaď za chodu podle potřeby.
+  - platform: template
+    id: speed_pct
+    name: "Rychlost serva"
+    entity_category: config
+    unit_of_measurement: "%"
+    min_value: 2
+    max_value: 100
+    step: 1
+    initial_value: 15
+    restore_value: true
+    optimistic: true
+    mode: slider
+
+  # Korekce neutrálu: hodnota, při které servo skutečně stojí.
+  # Nastav tlačítkem "Test neutrálu" tak, aby se servo netočilo.
+  - platform: template
+    id: trim
+    name: "Korekce neutrálu serva"
+    entity_category: config
+    min_value: -0.10
+    max_value: 0.10
+    step: 0.005
+    initial_value: 0.0
+    restore_value: true
+    optimistic: true
+    mode: box
+
+select:
+  - platform: template
+    id: mode_sel
+    name: "Režim"
+    options:
+      - "Automaticky"
+      - "Ručně otevřeno"
+      - "Ručně zavřeno"
+    initial_option: "Automaticky"
+    restore_value: true
+    optimistic: true
+    on_value:
+      then:
+        # explicitní volba režimu ruší dočasný ruční režim z tlačítek
+        - lambda: id(manual_override) = false;
+        - script.execute: control_logic
+
+button:
+  # Stejné jako fyzická tlačítka, jen z Home Assistantu / webu
+  - platform: template
+    name: "Otevřít (dočasně)"
+    on_press:
+      - script.execute:
+          id: manual_command
+          target: 1
+
+  - platform: template
+    name: "Zavřít (dočasně)"
+    on_press:
+      - script.execute:
+          id: manual_command
+          target: 2
+
+  - platform: template
+    name: "Zrušit ruční režim"
+    on_press:
+      - lambda: id(manual_override) = false;
+      - script.execute: publish_state
+      - script.execute: control_logic
+
+  - platform: template
+    name: "Reset chyby"
+    on_press:
+      - lambda: id(lstate) = 0;
+      - script.execute: publish_state
+      - script.execute: control_logic
+
+  # Kalibrace: 5 s pošle servu "neutrál" (střed + korekce).
+  # Servo se nesmí točit; pokud se točí, uprav "Korekce neutrálu serva".
+  - platform: template
+    name: "Test neutrálu serva"
+    entity_category: config
+    on_press:
+      - servo.write:
+          id: louver_servo
+          level: !lambda 'return id(trim).state;'
+      - delay: 5s
+      - servo.detach: louver_servo
+
+text_sensor:
+  - platform: template
+    id: state_txt
+    name: "Stav žaluzie"
+    update_interval: never
+
+# ---------------------------------------------------------------------
+script:
+  - id: publish_state
+    then:
+      - lambda: |-
+          static const char *names[] = {"Neznámý", "Otevřeno", "Zavřeno",
+                                        "V pohybu", "Chyba – koncák nedosažen"};
+          int s = id(lstate);
+          if (s < 0 || s > 4) s = 0;
+          std::string txt = names[s];
+          if (id(manual_override)) txt += " (ručně)";
+          id(state_txt).publish_state(txt);
+
+  # Ruční povel z tlačítka: pohyb + pozastavení automatiky
+  - id: manual_command
+    mode: restart
+    parameters:
+      target: int           # 1 = otevřít, 2 = zavřít
+    then:
+      - lambda: |-
+          const uint32_t hold_ms = (uint32_t) (id(hold_min).state * 60000.0f);
+          id(manual_override) = true;
+          id(override_end) = millis() + hold_ms;
+          ESP_LOGI("zaluzie", "Ruční povel: %s, automatika pozastavena na %.0f min",
+                   target == 1 ? "otevřít" : "zavřít", id(hold_min).state);
+          id(move_to_end).execute(target);
+
+  # Jízda konstantní rychlostí ke koncovému spínači
+  - id: move_to_end
+    mode: restart
+    parameters:
+      target: int           # 1 = otevřít, 2 = zavřít
+    then:
+      - lambda: |-
+          id(last_target) = target;
+          id(lstate) = 3;
+      - script.execute: publish_state
+      - if:
+          condition:
+            lambda: 'return !((target == 1) ? id(sw_open).state : id(sw_closed).state);'
+          then:
+            - servo.write:
+                id: louver_servo
+                level: !lambda |-
+                  const float dir = (target == 1 ? 1.0f : -1.0f) * (${open_dir});
+                  return id(trim).state + dir * id(speed_pct).state / 100.0f;
+            - wait_until:
+                condition:
+                  lambda: 'return (target == 1) ? id(sw_open).state : id(sw_closed).state;'
+                timeout: ${max_run_time}
+      # zastavit: krátce neutrál (digitální serva drží poslední povel), pak odpojit
+      - servo.write:
+          id: louver_servo
+          level: !lambda 'return id(trim).state;'
+      - delay: 200ms
+      - servo.detach: louver_servo
+      - lambda: |-
+          const bool at_end = (target == 1) ? id(sw_open).state : id(sw_closed).state;
+          if (at_end) {
+            id(lstate) = target;
+            ESP_LOGI("zaluzie", "Hotovo: %s", target == 1 ? "otevřeno" : "zavřeno");
+          } else {
+            id(lstate) = 4;
+            ESP_LOGW("zaluzie", "Koncák nesepnul v časovém limitu – zkontroluj mechaniku!");
+          }
+      - script.execute: publish_state
+
+  # Rozhodovací logika (periodicky a při změně režimu)
+  - id: control_logic
+    then:
+      - lambda: |-
+          // --- dočasný ruční režim z tlačítek ---
+          if (id(manual_override)) {
+            if ((int32_t) (millis() - id(override_end)) < 0) return;
+            id(manual_override) = false;
+            ESP_LOGI("zaluzie", "Ruční režim vypršel, návrat k automatice");
+            id(publish_state).execute();
+          }
+
+          int target = 0;
+          auto idx = id(mode_sel).active_index();
+          const int mode = idx.has_value() ? (int) *idx : 0;
+
+          if (mode == 1) {
+            target = 1;
+          } else if (mode == 2) {
+            target = 2;
+          } else {
+            const float t  = id(room_temp).state;
+            const float lo = id(t1).state;
+            const float hi = std::max(id(t2).state, lo + 0.5f);   // pojistka T2 > T1
+
+            if (isnan(t)) {
+              // čidlo nefunguje ~2,5 min -> bezpečný stav = otevřeno
+              if (++id(nan_count) >= 5) target = 1;
+            } else {
+              id(nan_count) = 0;
+              if (t < lo)                target = 1;
+              else if (t > hi)           target = 2;
+              else if (id(lstate) == 0)  target = (t < (lo + hi) / 2.0f) ? 1 : 2;
+            }
+          }
+
+          if (target == 0) return;
+          if (target == id(lstate)) return;                                // už tam je
+          if (id(lstate) == 3 && target == id(last_target)) return;        // už tam jede
+          if (id(lstate) == 4 && target == id(last_target)) return;        // chyba, neopakovat
+          id(move_to_end).execute(target);
+
+interval:
+  - interval: 30s
+    then:
+      - script.execute: control_logic

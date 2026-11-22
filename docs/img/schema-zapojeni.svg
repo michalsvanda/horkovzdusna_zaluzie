@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1200" height="750" fill="#ffffff"/>
+<text x="600.0" y="22" font-size="17" text-anchor="middle" font-weight="bold" fill="#222" dominant-baseline="central">Schéma zapojení – motorizovaná žaluzie horkovzdušného rozvodu</text>
+<rect x="20" y="40" width="520" height="640" rx="12" fill="#ffffff" stroke="#888" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="36" y="62" font-size="15" text-anchor="start" font-weight="bold" fill="#222" dominant-baseline="central">Stěnová jednotka</text>
+<rect x="760" y="40" width="420" height="420" rx="12" fill="#ffffff" stroke="#888" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="776" y="62" font-size="15" text-anchor="start" font-weight="bold" fill="#222" dominant-baseline="central">Stropní jednotka</text>
+<rect x="40" y="76" width="140" height="46" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.2" />
+<text x="110" y="92" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" dominant-baseline="central">Zdroj USB-C PD</text>
+<text x="110" y="110" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">5 V / 3 A</text>
+<path d="M110 122 L110 140" fill="none" stroke="#777" stroke-width="5"  stroke-linejoin="round"/>
+<rect x="40" y="140" width="140" height="170" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.2" />
+<text x="110" y="214" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" dominant-baseline="central">USB-C</text>
+<text x="110" y="231" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">napájecí modul</text>
+<text x="172" y="160" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">VBUS 1</text>
+<text x="172" y="190" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">GND 1</text>
+<text x="172" y="250" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">VBUS 2</text>
+<text x="172" y="280" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">GND 2</text>
+<text x="250" y="96" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" dominant-baseline="central">Svorky X1</text>
+<rect x="215" y="105" width="70" height="120" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.2" />
+<text x="250" y="120" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">+5V</text>
+<text x="250" y="150" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<text x="250" y="180" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">+5V</text>
+<text x="250" y="210" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<path d="M180 160 L198 160 L198 120 L215 120" fill="none" stroke="#d62728" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M180 190 L206 190 L206 150 L215 150" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<rect x="330" y="230" width="170" height="390" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.2" />
+<text x="415" y="395" font-size="14" text-anchor="middle" font-weight="bold" fill="#222" dominant-baseline="central">ESP32-DevKitC</text>
+<text x="415" y="413" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">38 pin</text>
+<text x="492" y="240" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<text x="492" y="270" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">GPIO25</text>
+<text x="492" y="330" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">GPIO32</text>
+<text x="492" y="360" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">GPIO33</text>
+<text x="338" y="270" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">V5</text>
+<text x="338" y="300" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<text x="338" y="420" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">3V3</text>
+<text x="338" y="460" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">GPIO4</text>
+<text x="338" y="500" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<text x="338" y="550" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">GPIO26</text>
+<text x="338" y="590" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">GPIO27</text>
+<path d="M180 250 L225 250 L225 270 L330 270" fill="none" stroke="#d62728" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M180 280 L210 280 L210 300 L330 300" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M300 270 L300 282.0" fill="none" stroke="#d62728" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M289 282.0 L311 282.0" fill="none" stroke="#222" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M289 288.0 L311 288.0" fill="none" stroke="#222" stroke-width="4"  stroke-linejoin="round"/>
+<path d="M300 288.0 L300 300" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<circle cx="300" cy="270" r="4" fill="#d62728"/>
+<circle cx="300" cy="300" r="4" fill="#333333"/>
+<text x="314" y="276.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">+</text>
+<text x="290" y="320" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">C3 470 µF</text>
+<rect x="40" y="400" width="110" height="120" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.2" />
+<text x="75" y="452" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" dominant-baseline="central">DS18B20</text>
+<text x="75" y="470" font-size="11" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">(TO-92)</text>
+<text x="142" y="420" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">VDD</text>
+<text x="142" y="460" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">DQ</text>
+<text x="142" y="500" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<path d="M150 420 L330 420" fill="none" stroke="#e8743b" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M150 460 L330 460" fill="none" stroke="#1a9e77" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M150 500 L330 500" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<circle cx="240" cy="420" r="4" fill="#e8743b"/>
+<circle cx="240" cy="460" r="4" fill="#1a9e77"/>
+<path d="M240 420 L240 428" fill="none" stroke="#e8743b" stroke-width="2"  stroke-linejoin="round"/>
+<rect x="233" y="428" width="14" height="24" rx="2" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<path d="M240 452 L240 460" fill="none" stroke="#1a9e77" stroke-width="2"  stroke-linejoin="round"/>
+<text x="252" y="440" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">R1 4k7</text>
+<rect x="150" y="535" width="120" height="30" rx="6" fill="#dff3e3" stroke="#2e9e44" stroke-width="1.2" />
+<text x="210" y="550" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">zelené – otevřít</text>
+<rect x="150" y="575" width="120" height="30" rx="6" fill="#fbe0e0" stroke="#d62728" stroke-width="1.2" />
+<text x="210" y="590" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">červené – zavřít</text>
+<path d="M270 550 L330 550" fill="none" stroke="#7b5fc4" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M270 590 L330 590" fill="none" stroke="#7b5fc4" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M150 550 L120 550" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M120 550 L120 562" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M109 562 L131 562" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M113 567 L127 567" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M117 572 L123 572" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M150 590 L100 590" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M100 590 L100 602" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M89 602 L111 602" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M93 607 L107 607" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M97 612 L103 612" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M285 120 L790 120" fill="none" stroke="#f28c28" stroke-width="3"  stroke-linejoin="round"/>
+<text x="660" y="111" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">oranžový · +5 V</text>
+<path d="M285 150 L790 150" fill="none" stroke="#f28c28" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<text x="660" y="141" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">bílo-oranžový · GND</text>
+<path d="M285 180 L790 180" fill="none" stroke="#8c5a2b" stroke-width="3"  stroke-linejoin="round"/>
+<text x="660" y="171" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">hnědý · +5 V</text>
+<path d="M285 210 L790 210" fill="none" stroke="#8c5a2b" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<text x="660" y="201" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">bílo-hnědý · GND</text>
+<path d="M500 240 L790 240" fill="none" stroke="#2b7bd6" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<text x="660" y="231" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">bílo-modrý · GND signálu</text>
+<path d="M500 270 L1060 270" fill="none" stroke="#2b7bd6" stroke-width="3"  stroke-linejoin="round"/>
+<text x="660" y="261" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">modrý · PWM serva</text>
+<path d="M500 330 L890 330" fill="none" stroke="#2e9e44" stroke-width="3"  stroke-linejoin="round"/>
+<text x="660" y="321" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">zelený · koncák otevřeno</text>
+<path d="M500 360 L870 360 L870 400 L890 400" fill="none" stroke="#2e9e44" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<text x="660" y="351" font-size="11.5" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">bílo-zelený · koncák zavřeno</text>
+<text x="660" y="405" font-size="12" text-anchor="middle" font-weight="normal" fill="#555" dominant-baseline="central">kabel UTP, délka do 4 m</text>
+<text x="825" y="96" font-size="12" text-anchor="middle" font-weight="bold" fill="#222" dominant-baseline="central">Svorky X2 (DPS)</text>
+<rect x="790" y="105" width="70" height="150" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.2" />
+<text x="825" y="120" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">+5V</text>
+<text x="825" y="150" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<text x="825" y="180" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">+5V</text>
+<text x="825" y="210" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<text x="825" y="240" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<path d="M860 120 L1060 120" fill="none" stroke="#d62728" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M860 150 L1060 150" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M920 120 L920 132.0" fill="none" stroke="#d62728" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M909 132.0 L931 132.0" fill="none" stroke="#222" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M909 138.0 L931 138.0" fill="none" stroke="#222" stroke-width="4"  stroke-linejoin="round"/>
+<path d="M920 138.0 L920 150" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<circle cx="920" cy="120" r="4" fill="#d62728"/>
+<circle cx="920" cy="150" r="4" fill="#333333"/>
+<text x="934" y="126.0" font-size="13" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">+</text>
+<path d="M990 120 L990 132.0" fill="none" stroke="#d62728" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M979 132.0 L1001 132.0" fill="none" stroke="#222" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M979 138.0 L1001 138.0" fill="none" stroke="#222" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M990 138.0 L990 150" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<circle cx="990" cy="120" r="4" fill="#d62728"/>
+<circle cx="990" cy="150" r="4" fill="#333333"/>
+<text x="920" y="170" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">C1 470 µF</text>
+<text x="990" y="170" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">C2 100 nF</text>
+<rect x="1060" y="100" width="110" height="190" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.2" />
+<text x="1068" y="120" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">+5 V</text>
+<text x="1068" y="150" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">GND</text>
+<text x="1068" y="270" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">signál</text>
+<text x="1115" y="197" font-size="13" text-anchor="middle" font-weight="bold" fill="#222" dominant-baseline="central">Servo MG995</text>
+<text x="1115" y="215" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">kontinuální</text>
+<rect x="890" y="315" width="200" height="30" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.2" />
+<text x="897" y="330" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">NC</text>
+<text x="1084" y="330" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">COM</text>
+<text x="988" y="330" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">Koncák otevřeno</text>
+<path d="M1090 330 L1120 330" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M1120 330 L1120 342" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M1109 342 L1131 342" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M1113 347 L1127 347" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M1117 352 L1123 352" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<rect x="890" y="385" width="200" height="30" rx="6" fill="#f4f6f8" stroke="#555" stroke-width="1.2" />
+<text x="897" y="400" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">NC</text>
+<text x="1084" y="400" font-size="12" text-anchor="end" font-weight="normal" fill="#222" dominant-baseline="central">COM</text>
+<text x="988" y="400" font-size="12" text-anchor="middle" font-weight="normal" fill="#222" dominant-baseline="central">Koncák zavřeno</text>
+<path d="M1090 400 L1120 400" fill="none" stroke="#333333" stroke-width="2.5"  stroke-linejoin="round"/>
+<path d="M1120 400 L1120 412" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M1109 412 L1131 412" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M1113 417 L1127 417" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M1117 422 L1123 422" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<text x="780" y="482" font-size="13" text-anchor="start" font-weight="bold" fill="#222" dominant-baseline="central">Legenda</text>
+<path d="M780 506 L810 506" fill="none" stroke="#d62728" stroke-width="3"  stroke-linejoin="round"/>
+<text x="820" y="506" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">+5 V (místní vodiče)</text>
+<path d="M780 528 L810 528" fill="none" stroke="#333333" stroke-width="3"  stroke-linejoin="round"/>
+<text x="820" y="528" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">GND (místní vodiče)</text>
+<path d="M780 550 L810 550" fill="none" stroke="#e8743b" stroke-width="3"  stroke-linejoin="round"/>
+<text x="820" y="550" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">3,3 V</text>
+<path d="M780 572 L810 572" fill="none" stroke="#1a9e77" stroke-width="3"  stroke-linejoin="round"/>
+<text x="820" y="572" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">1-Wire DQ</text>
+<path d="M780 594 L810 594" fill="none" stroke="#7b5fc4" stroke-width="3"  stroke-linejoin="round"/>
+<text x="820" y="594" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">vstupy tlačítek</text>
+<path d="M780 616 L810 616" fill="none" stroke="#f28c28" stroke-width="3"  stroke-linejoin="round"/>
+<text x="820" y="616" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">UTP – barevný vodič páru</text>
+<path d="M780 638 L810 638" fill="none" stroke="#f28c28" stroke-width="3" stroke-dasharray="7 4" stroke-linejoin="round"/>
+<text x="820" y="638" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">UTP – bílo-barevný vodič páru</text>
+<path d="M795 652 L795 664" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M784 664 L806 664" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M788 669 L802 669" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<path d="M792 674 L798 674" fill="none" stroke="#333333" stroke-width="2"  stroke-linejoin="round"/>
+<text x="820" y="666" font-size="12" text-anchor="start" font-weight="normal" fill="#222" dominant-baseline="central">zem (GND) dané jednotky</text>
+<text x="780" y="700" font-size="11.5" text-anchor="start" font-weight="normal" fill="#555" dominant-baseline="central">Řádky se stejným označením na svorkách X1 a X2</text>
+<text x="780" y="716" font-size="11.5" text-anchor="start" font-weight="normal" fill="#555" dominant-baseline="central">jsou vzájemně propojené.</text>
+</svg>
