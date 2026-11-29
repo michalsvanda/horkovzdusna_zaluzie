@@ -21,9 +21,9 @@ Sestava má dvě 3D tištěné krabičky propojené kabelem UTP:
 | | |
 | :---: | :---: |
 | ![Fotografie 1](docs/foto/foto-1.jpg) | ![Fotografie 2](docs/foto/foto-2.jpg) |
-| *Popisek fotografie 1* | *Popisek fotografie 2* |
+| *Vnitřek stěnové jednotky* | *Zavíčkovaná stěnová jednotka* |
 | ![Fotografie 3](docs/foto/foto-3.jpg) | ![Fotografie 4](docs/foto/foto-4.jpg) |
-| *Popisek fotografie 3* | *Popisek fotografie 4* |
+| *Detail stropní jednotky* | *Kompletní stropní jednotka* |
 
 ## Funkce
 
