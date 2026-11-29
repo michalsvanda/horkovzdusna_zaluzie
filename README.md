@@ -21,9 +21,11 @@ Sestava má dvě 3D tištěné krabičky propojené kabelem UTP:
 | | |
 | :---: | :---: |
 | ![Fotografie 1](docs/foto/foto-1.jpg) | ![Fotografie 2](docs/foto/foto-2.jpg) |
-| *Vnitřek stěnové jednotky* | *Zavíčkovaná stěnová jednotka* |
+| *Vnitřek stěnové jednotky, na DPS vlevo napájecí část, vpravo teplotní čidlo s pull-upem* | *Zavíčkovaná stěnová jednotka* |
 | ![Fotografie 3](docs/foto/foto-3.jpg) | ![Fotografie 4](docs/foto/foto-4.jpg) |
-| *Detail stropní jednotky* | *Kompletní stropní jednotka* |
+| *Detail stropní jednotky, na DPS vpravo napájení serva a odvod ovládacího PWM pinu, vlevo svorky koncáků, odvod ovládání serva, pod nimi uprostřed svorkovnice signální země* | *Kompletní stropní jednotka* |
+
+* Poznámka: Bohužel jsem si na DPS zkratoval svorkovnici pro bílozelený kabel od koncáku se zemí (nechtěný cínový můstek), takže jsem svorkovnici obešel čokoládou. *
 
 ## Funkce
 
@@ -43,6 +45,7 @@ Sestava má dvě 3D tištěné krabičky propojené kabelem UTP:
 | 1 | [Servo MG995 kontinuální (360°) s kovovými převody](https://dratek.cz/arduino-platforma/122949-servo-mg995-kontinualni-360-s-kovovymi-prevody-12kg.html) | ve stropní jednotce |
 | 1 | [Teplotní senzor digitální Dallas DS18B20](https://dratek.cz/arduino-platforma/1187-teplotni-senzor-digitalni-dallas-ds18b20.html) | pouzdro TO-92, ve stěnové jednotce |
 | 1 | [Vývojová deska ESP32-DevKitC 38pin](https://dratek.cz/arduino-platforma/51547-esp32-devkitc-development-board-38pin.html) | ve stěnové jednotce |
+| 1 | [Terminál shield pro ESP32-DevKitC 38pin](https://dratek.cz/arduino-platforma/232550-terminal-shield-pro-esp32-devkitc-38pin.html) | ve stěnové jednotce (zjednodušuje propojení svorkami) |
 | 1 | [Metalizovaný rezistor 4k7](https://dratek.cz/arduino-platforma/174921-metalizovany-rezistor-4k7-5w-1.html) | R1, pull-up sběrnice 1-Wire; stačí libovolný rezistor 4k7 |
 | 2 | [Kondenzátor 470 µF / 50 V](https://dratek.cz/arduino-platforma/7826-kondenzator-470uf-50v.html) | C1 u serva, C3 u ESP32 |
 | 1 | [Kondenzátor 100 nF / 50 V](https://dratek.cz/arduino-platforma/7829-kondenzator-100nf-50v.html) | C2 u serva, keramický |
@@ -53,8 +56,8 @@ Sestava má dvě 3D tištěné krabičky propojené kabelem UTP:
 | – | Konektory | šroubovací svorkovnice do DPS, kolíkové a dutinkové lišty, Dupont konektory, patice pro ESP32 |
 | 2 | Univerzální DPS (pájivé pole) | svorky X1 ve stěnové jednotce, svorky X2 s kondenzátory ve stropní jednotce |
 | 1 | Krabičky, víčka a spona (3D tisk) | [`hardware`](hardware) |
-| – | Vruty a hmoždinky | 2× vrut 4 mm se zápustnou hlavou do stropu, vruty 2,5–2,9 mm pro víčka a DPS |
-| 1 | Páka a táhla | spojení hřídele knoflíku žaluzie s pákou serva |
+| – | Vruty a další materiál | různé vruty pro připojení jednotek, šroubování víček a uložení DPS v obou jednotkách |
+| 1 | Páka a táhla | spojení hřídele knoflíku žaluzie s pákou serva, z hliníkových profilů |
 
 
 ## Blokové schéma
@@ -150,6 +153,8 @@ Konfigurace je ověřená příkazem `esphome config` ve verzi ESPHome 2026.11.0
 > Před nahráváním přes USB odpojte napájecí zdroj stěnové jednotky. Pin V5 desky ESP32 bývá propojený s napájením z USB.
 
 Po připojení k síti Home Assistant zařízení sám nabídne v *Nastavení → Zařízení a služby*. Při přidání zadejte klíč `api_key` ze souboru `secrets.yaml`. Webové rozhraní je dostupné na `http://zaluzie-krb.local/`.
+
+* Poznámka: Čidlo mi měří teplotu cca o 1 °C vyšší než kalibrovaný teploměr. Ve firmware v sekci "sensors" jsem do "platform: dallas_temp" do "filters" přidal "offset: -1.0" hned po "filter_out: 85.0" *
 
 ### Entity
 
