@@ -25,7 +25,7 @@ Sestava má dvě 3D tištěné krabičky propojené kabelem UTP:
 | ![Fotografie 3](docs/foto/foto-3.jpg) | ![Fotografie 4](docs/foto/foto-4.jpg) |
 | *Detail stropní jednotky, na DPS vpravo napájení serva a odvod ovládacího PWM pinu, vlevo svorky koncáků, odvod ovládání serva, pod nimi uprostřed svorkovnice signální země* | *Kompletní stropní jednotka* |
 
-* Poznámka: Bohužel jsem si na DPS zkratoval svorkovnici pro bílozelený kabel od koncáku se zemí (nechtěný cínový můstek), takže jsem svorkovnici obešel čokoládou. *
+*Poznámka: Bohužel jsem si na DPS zkratoval svorkovnici pro bílozelený kabel od koncáku se zemí (nechtěný cínový můstek), takže jsem svorkovnici obešel čokoládou.*
 
 ## Funkce
 
@@ -154,7 +154,7 @@ Konfigurace je ověřená příkazem `esphome config` ve verzi ESPHome 2026.11.0
 
 Po připojení k síti Home Assistant zařízení sám nabídne v *Nastavení → Zařízení a služby*. Při přidání zadejte klíč `api_key` ze souboru `secrets.yaml`. Webové rozhraní je dostupné na `http://zaluzie-krb.local/`.
 
-* Poznámka: Čidlo mi měří teplotu cca o 1 °C vyšší než kalibrovaný teploměr. Ve firmware v sekci "sensors" jsem do "platform: dallas_temp" do "filters" přidal "offset: -1.0" hned po "filter_out: 85.0" *
+*Poznámka: Čidlo mi měří teplotu cca o 1 °C vyšší než kalibrovaný teploměr. Ve firmware v sekci "sensors" jsem do "platform: dallas_temp" do "filters" přidal "offset: -1.0" hned po "filter_out: 85.0"*
 
 ### Entity
 
